@@ -28,22 +28,22 @@
   <p>เลือกการ์ดที่ต้องการแสดง แล้วใช้มือถือส่องทีละใบหรือพร้อมกัน</p>
   <fieldset>
     <legend>การ์ดที่จะแสดง</legend>
-    <label><input type="checkbox" aria-controls="cat-card" checked> แมว</label>
-    <label><input type="checkbox" aria-controls="fish-card" checked> ไอเท็มปลา</label>
-    <label><input type="checkbox" aria-controls="old-cat-card" checked> แมวเก่า</label>
+    <label><input type="checkbox" aria-controls="old-cat-card" checked> 1 · แมวหลัก</label>
+    <label><input type="checkbox" aria-controls="cat-card" checked> 2 · กลิ่น</label>
+    <label><input type="checkbox" aria-controls="fish-card" checked> 3 · พายุ</label>
   </fieldset>
   <main>
+    <figure id="old-cat-card">
+      <figcaption>ใบที่ 1 · แมวหลัก โดราเอม่อน</figcaption>
+      <img src="assets/old-cat-card.png" alt="การ์ดแมวหลัก">
+    </figure>
     <figure id="cat-card">
-      <figcaption>ใบที่ 1 · แมว</figcaption>
+      <figcaption>ใบที่ 2 · กลิ่นตัวแมว</figcaption>
       <img src="assets/cat-card.png" alt="ภาพเป้าหมายสำหรับการ์ดแมว">
     </figure>
     <figure id="fish-card">
-      <figcaption>ใบที่ 2 · ไอเท็มปลา</figcaption>
+      <figcaption>ใบที่ 3 · พายุพัดแมว</figcaption>
       <img src="assets/item-card.png" alt="ภาพเป้าหมายสำหรับการ์ดไอเท็มปลา">
-    </figure>
-    <figure id="old-cat-card">
-      <figcaption>ใบที่ 3 · แมวเก่าจาก Lab 5</figcaption>
-      <img src="assets/old-cat-card.png" alt="ภาพเป้าหมายสำหรับการ์ดแมวเก่า">
     </figure>
   </main>
   <script>
