@@ -49,35 +49,39 @@
         <a-gltf-model src="#old-cat-model" position="0 -0.3 0" rotation="0 180 0"
                       scale="0.5 0.5 0.5" animation-mixer="clip: walk; loop: repeat"></a-gltf-model>
         <a-entity id="smell-effect" visible="false">
-        <a-sphere radius="0.105" position="-0.23 0.2 0.3" material="shader: flat; color: #8ace64; transparent: true; opacity: 0.85"
-                  animation="property: position; from: -0.23 0.2 0.3; to: -0.35 0.66 0.3; dur: 1800; loop: true"
-                  animation__fade="property: material.opacity; from: 0.85; to: 0.2; dur: 1800; loop: true"></a-sphere>
-        <a-sphere radius="0.055" material="shader: flat; color: #afbfad; transparent: true; opacity: 0.45"
-                  animation="property: position; from: 0.04 0.12 0.1; to: 0.15 0.64 0.1; dur: 2350; loop: true"
-                  animation__fade="property: material.opacity; from: 0.45; to: 0; dur: 2350; loop: true"></a-sphere>
-
+          <a-ring position="0 0 0.35" radius-inner="0.34" radius-outer="0.38"
+                  material="shader: flat; color: #d9a228; side: double"
+                  animation="property: rotation; to: 0 0 360; dur: 5000; loop: true; easing: linear"></a-ring>
+          <a-ring position="0 0 0.36" radius-inner="0.25" radius-outer="0.27"
+                  material="shader: flat; color: #e34c35; side: double"
+                  animation="property: rotation; to: 0 0 -360; dur: 3500; loop: true; easing: linear"></a-ring>
+          <a-cone position="-0.28 -0.42 0.18" radius-bottom="0.04" radius-top="0" height="0.18"
+                  material="shader: flat; color: #92b9e5"></a-cone>
+          <a-cone position="0.25 -0.41 0.18" radius-bottom="0.04" radius-top="0" height="0.2"
+                  material="shader: flat; color: #9aa9cc"></a-cone>
+          <a-cone position="0 -0.44 0.2" radius-bottom="0.05" radius-top="0" height="0.16"
+                  material="shader: flat; color: #6288cb"></a-cone>
         </a-entity>
       </a-entity>
       <a-entity id="storm-effect" visible="false">
-      <a-entity position="0 -0.26 0.1"
-                animation="property: rotation; to: 0 360 0; dur: 800; easing: linear; loop: true">
-        <a-torus rotation="90 0 0" radius="0.18" radius-tubular="0.018" arc="260"
-                 material="shader: flat; color: #b8e6ff; transparent: true; opacity: 0.85"></a-torus>
-        <a-sphere position="0.18 0 0" radius="0.035" material="shader: flat; color: #e4f6ff"></a-sphere>
-      </a-entity>
-      <a-entity position="0 -0.02 0.1"
-                animation="property: rotation; from: 0 120 0; to: 0 480 0; dur: 1000; easing: linear; loop: true">
-        <a-torus rotation="90 0 0" radius="0.3" radius-tubular="0.022" arc="280"
-                 material="shader: flat; color: #8dbedc; transparent: true; opacity: 0.7"></a-torus>
-        <a-sphere position="0.3 0 0" radius="0.045" material="shader: flat; color: #d5efff"></a-sphere>
-      </a-entity>
-      <a-entity position="0 0.24 0.1"
-                animation="property: rotation; from: 0 240 0; to: 0 600 0; dur: 1200; easing: linear; loop: true">
-        <a-torus rotation="90 0 0" radius="0.4" radius-tubular="0.025" arc="250"
-                 material="shader: flat; color: #d5efff; transparent: true; opacity: 0.65"></a-torus>
-        <a-sphere position="0.4 0 0" radius="0.05" material="shader: flat; color: #b8e6ff"></a-sphere>
-      </a-entity>
-
+        <a-entity position="0.38 0.02 0.28"
+                  animation="property: rotation; from: 0 0 -8; to: 0 0 8; dur: 450; dir: alternate; loop: true">
+          <a-cylinder position="0 -0.17 0" radius="0.025" height="0.37"
+                      material="shader: flat; color: #68442e"></a-cylinder>
+          <a-box position="0 0.06 0" width="0.25" height="0.15" depth="0.13"
+                 material="shader: flat; color: #7a95bb"></a-box>
+          <a-box position="0 0.06 0.07" width="0.2" height="0.09" depth="0.01"
+                 material="shader: flat; color: #cbeeff"></a-box>
+          <a-entity position="0 0.07 0.12"
+                    animation="property: scale; from: 1 1 1; to: 1.2 1.2 1; dur: 250; dir: alternate; loop: true">
+            <a-triangle vertex-a="-0.19 0.13 0" vertex-b="-0.04 0.03 0" vertex-c="-0.12 -0.01 0"
+                        material="shader: flat; color: #8bdfff; side: double"></a-triangle>
+            <a-triangle vertex-a="-0.12 -0.01 0" vertex-b="-0.04 0.03 0" vertex-c="0.02 -0.15 0"
+                        material="shader: flat; color: #f1fbff; side: double"></a-triangle>
+            <a-triangle vertex-a="0.09 0.14 0" vertex-b="0.18 0.02 0" vertex-c="0.03 -0.01 0"
+                        material="shader: flat; color: #8bdfff; side: double"></a-triangle>
+          </a-entity>
+        </a-entity>
       </a-entity>
     </a-entity>
   </a-scene>
