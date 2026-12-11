@@ -31,9 +31,9 @@ function render() {
     message.textContent = 'ส่องการ์ดใบที่ 1 เพื่อแสดงโดราเอม่อน';
   } else {
     const effects = [];
-    if (smell) effects.push('กลิ่นตัวแมว');
-    if (storm) effects.push('พายุพัดแมวลอย');
-    message.textContent = effects.join(' · ') || 'โดราเอม่อน · เพิ่มการ์ดกลิ่นหรือพายุ';
+    if (smell) effects.push('วงแหวนและหญ้าเงินคราม');
+    if (storm) effects.push('ค้อนสายฟ้า');
+    message.textContent = effects.join(' · ') || 'โดราเอม่อน · เพิ่มการ์ดวงแหวนหรือค้อน';
   }
 }
 for (const key of Object.keys(state)) {
