@@ -1,15 +1,17 @@
 const scene = document.querySelector('a-scene');
 const catTarget = document.querySelector('#cat-target');
 const itemTarget = document.querySelector('#item-target');
+const oldCatTarget = document.querySelector('#old-cat-target');
 const catMotion = document.querySelector('#cat-motion');
 const powerRing = document.querySelector('#power-ring');
 const catStatus = document.querySelector('#cat-status');
 const itemStatus = document.querySelector('#item-status');
+const oldCatStatus = document.querySelector('#old-cat-status');
 const message = document.querySelector('#message');
 
 const demoMode = new URLSearchParams(location.search).has('demo');
 // เก็บสถานะการ์ดแยกกัน ทำให้ส่องใบไหนก่อนก็ได้
-const state = { catSeen: false, itemSeen: false };
+const state = { catSeen: false, itemSeen: false, oldCatSeen: false };
 let powered = false;
 
 function shouldPowerCat() {
@@ -23,6 +25,7 @@ function render() {
   const nextPowered = demoMode ? state.catSeen && state.itemSeen : shouldPowerCat();
   catStatus.textContent = state.catSeen ? 'พบแล้ว' : 'ยังไม่พบ';
   itemStatus.textContent = state.itemSeen ? 'พบแล้ว' : 'ยังไม่พบ';
+  oldCatStatus.textContent = state.oldCatSeen ? 'พบแล้ว' : 'ยังไม่พบ';
 
   if (nextPowered !== powered) {
     powered = nextPowered;
@@ -69,6 +72,7 @@ function watchTarget(target, key) {
 
 watchTarget(catTarget, 'catSeen');
 watchTarget(itemTarget, 'itemSeen');
+watchTarget(oldCatTarget, 'oldCatSeen');
 scene.addEventListener('arReady', render);
 scene.addEventListener('arError', () => {
   message.textContent = 'เปิด AR ไม่ได้ · ตรวจสิทธิ์กล้องและพาธไฟล์ .mind';

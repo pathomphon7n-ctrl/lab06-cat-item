@@ -21,13 +21,13 @@
   <header class="hud">
     <h1>แมว AR กับการ์ดไอเท็ม</h1>
     <!-- app.js ใช้ id ทั้งสามด้านล่างเพื่ออัปเดตสถานะการ์ดและข้อความบนจอ -->
-    <p>แมว <b id="cat-status">ยังไม่พบ</b> · ไอเท็ม <b id="item-status">ยังไม่พบ</b></p>
+    <p>แมว <b id="cat-status">ยังไม่พบ</b> · ไอเท็ม <b id="item-status">ยังไม่พบ</b> · แมวเก่า <b id="old-cat-status">ยังไม่พบ</b></p>
     <p id="message" role="status" aria-live="polite">กำลังเปิดกล้อง…</p>
   </header>
 
   <!-- imageTargetSrc ชี้ไปที่ไฟล์ .mind ที่คอมไพล์ภาพทั้งสองใบไว้ด้วยกัน
        maxTrack: 2 ให้ MindAR ติดตามสองใบพร้อมกันได้ ส่วนเงื่อนไขให้พลังอยู่ใน app.js -->
-  <a-scene mindar-image="imageTargetSrc: assets/cat-and-item.mind; maxTrack: 2"
+  <a-scene mindar-image="imageTargetSrc: assets/three-cards.mind; maxTrack: 3"
            color-space="sRGB" renderer="colorManagement: true"
            vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
     <!-- เตรียมไฟล์โมเดล GLB ไว้ให้ a-gltf-model เรียกผ่าน src="#cat-model" -->
@@ -47,10 +47,8 @@
       <!-- app.js ขยับกลุ่มนี้ขึ้นลง ให้แมวและวงแหวนเคลื่อนพร้อมกันบนการ์ด -->
       <a-entity id="cat-motion">
         <!-- position วางแมวเทียบกับจุดยึด, scale ย่อโมเดล และ idle คือคลิปที่เล่นวน -->
-        <a-gltf-model src="#cat-model" position="-0.23 -0.3 0" scale="0.5 0.5 0.5"
+        <a-gltf-model src="#cat-model" position="0 -0.3 0" scale="0.5 0.5 0.5"
                       animation-mixer="clip: idle; loop: repeat"></a-gltf-model>
-        <a-gltf-model src="#old-cat-model" position="0.23 -0.3 0" rotation="0 180 0"
-                      scale="0.5 0.5 0.5" animation-mixer="clip: walk; loop: repeat"></a-gltf-model>
         <!-- วงแหวนเริ่มซ่อนอยู่ app.js แสดงเฉพาะตอนแมวได้พลัง -->
         <a-ring id="power-ring" visible="false" position="0 0 0.025"
                 radius-inner="0.35" radius-outer="0.41"
@@ -63,6 +61,10 @@
     <a-entity id="item-target" mindar-image-target="targetIndex: 1">
       <a-octahedron radius="0.12" position="0 0 0.12"
                     material="shader: flat; color: #ffb547"></a-octahedron>
+    </a-entity>
+    <a-entity id="old-cat-target" mindar-image-target="targetIndex: 2">
+      <a-gltf-model src="#old-cat-model" position="0 -0.3 0" rotation="0 180 0"
+                    scale="0.5 0.5 0.5" animation-mixer="clip: walk; loop: repeat"></a-gltf-model>
     </a-entity>
   </a-scene>
   <!-- โหลดหลังประกาศองค์ประกอบทั้งหมด app.js จึงหา id ได้และเชื่อมเหตุการณ์กับเงื่อนไข TODO -->
