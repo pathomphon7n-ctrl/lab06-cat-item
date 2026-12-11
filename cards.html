@@ -9,12 +9,14 @@
       font: 1rem system-ui, sans-serif; color: #182439; }
     main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 24px; }
     figure { margin: 0; }
+    fieldset { margin: 0 0 20px; border: 1px solid #b8c4ce; border-radius: 8px; }
+    label { display: inline-block; padding: 8px; cursor: pointer; }
     figcaption { margin-bottom: 8px; font-weight: 700; }
     img { display: block; width: 100%; height: auto; }
     @page { size: A4 landscape; margin: 12mm; }
     @media print {
       body { margin: 0; padding: 0; }
-      h1, p { display: none; }
+      h1, p, fieldset { display: none; }
       main { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
       figure { break-inside: avoid; }
       img { max-width: 100%; max-height: 140mm; width: auto; height: auto; }
@@ -23,20 +25,34 @@
 </head>
 <body>
   <h1>การ์ดแมวและการ์ดไอเท็ม</h1>
-  <p>เปิดหน้านี้บนอีกจอหรือพิมพ์แล้วตัดแยกสามใบ ใช้แผ่นกระดาษบังทีละใบเพื่อทดสอบ</p>
+  <p>เลือกการ์ดที่ต้องการแสดง แล้วใช้มือถือส่องทีละใบหรือพร้อมกัน</p>
+  <fieldset>
+    <legend>การ์ดที่จะแสดง</legend>
+    <label><input type="checkbox" aria-controls="cat-card" checked> แมว</label>
+    <label><input type="checkbox" aria-controls="fish-card" checked> ไอเท็มปลา</label>
+    <label><input type="checkbox" aria-controls="old-cat-card" checked> แมวเก่า</label>
+  </fieldset>
   <main>
-    <figure>
+    <figure id="cat-card">
       <figcaption>ใบที่ 1 · แมว</figcaption>
       <img src="assets/cat-card.png" alt="ภาพเป้าหมายสำหรับการ์ดแมว">
     </figure>
-    <figure>
+    <figure id="fish-card">
       <figcaption>ใบที่ 2 · ไอเท็มปลา</figcaption>
       <img src="assets/item-card.png" alt="ภาพเป้าหมายสำหรับการ์ดไอเท็มปลา">
     </figure>
-    <figure>
+    <figure id="old-cat-card">
       <figcaption>ใบที่ 3 · แมวเก่าจาก Lab 5</figcaption>
       <img src="assets/old-cat-card.png" alt="ภาพเป้าหมายสำหรับการ์ดแมวเก่า">
     </figure>
   </main>
+  <script>
+    for (const checkbox of document.querySelectorAll('fieldset input')) {
+      const card = document.getElementById(checkbox.getAttribute('aria-controls'));
+      const updateCard = () => { card.hidden = !checkbox.checked; };
+      checkbox.addEventListener('change', updateCard);
+      updateCard();
+    }
+  </script>
 </body>
 </html>
