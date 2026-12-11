@@ -71,13 +71,27 @@
     </a-entity>
     <a-entity id="old-cat-target" mindar-image-target="targetIndex: 2">
       <a-gltf-model src="#old-cat-model" position="0 -0.3 0" rotation="0 180 0"
-                    scale="0.5 0.5 0.5" animation-mixer="clip: walk; loop: repeat"></a-gltf-model>
-      <a-cone position="-0.28 -0.08 0.28" radius-bottom="0.12" radius-top="0" height="0.42"
-              material="shader: flat; color: #ff6024"
-              animation="property: scale; from: 1 0.8 1; to: 0.8 1.4 0.8; dur: 290; dir: alternate; loop: true"></a-cone>
-      <a-cone position="0.28 -0.1 0.28" radius-bottom="0.11" radius-top="0" height="0.38"
-              material="shader: flat; color: #ffbd38"
-              animation="property: scale; from: 0.8 1.4 0.8; to: 1 0.8 1; dur: 230; dir: alternate; loop: true"></a-cone>
+                    scale="0.5 0.5 0.5" animation-mixer="clip: walk; loop: repeat"
+                    animation__float="property: position; from: 0 -0.18 0.08; to: 0 0.08 0.08; dur: 1300; dir: alternate; easing: easeInOutSine; loop: true"></a-gltf-model>
+      <!-- วงลมขาดช่วงหมุนรอบแกนตั้ง วงบนกว้างกว่าวงล่างเป็นทรงพายุ -->
+      <a-entity position="0 -0.26 0.1"
+                animation="property: rotation; to: 0 360 0; dur: 800; easing: linear; loop: true">
+        <a-torus rotation="90 0 0" radius="0.18" radius-tubular="0.018" arc="260"
+                 material="shader: flat; color: #b8e6ff; transparent: true; opacity: 0.85"></a-torus>
+        <a-sphere position="0.18 0 0" radius="0.035" material="shader: flat; color: #e4f6ff"></a-sphere>
+      </a-entity>
+      <a-entity position="0 -0.02 0.1"
+                animation="property: rotation; from: 0 120 0; to: 0 480 0; dur: 1000; easing: linear; loop: true">
+        <a-torus rotation="90 0 0" radius="0.3" radius-tubular="0.022" arc="280"
+                 material="shader: flat; color: #8dbedc; transparent: true; opacity: 0.7"></a-torus>
+        <a-sphere position="0.3 0 0" radius="0.045" material="shader: flat; color: #d5efff"></a-sphere>
+      </a-entity>
+      <a-entity position="0 0.24 0.1"
+                animation="property: rotation; from: 0 240 0; to: 0 600 0; dur: 1200; easing: linear; loop: true">
+        <a-torus rotation="90 0 0" radius="0.4" radius-tubular="0.025" arc="250"
+                 material="shader: flat; color: #d5efff; transparent: true; opacity: 0.65"></a-torus>
+        <a-sphere position="0.4 0 0" radius="0.05" material="shader: flat; color: #b8e6ff"></a-sphere>
+      </a-entity>
     </a-entity>
   </a-scene>
   <!-- โหลดหลังประกาศองค์ประกอบทั้งหมด app.js จึงหา id ได้และเชื่อมเหตุการณ์กับเงื่อนไข TODO -->
